@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Shree</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&family=Quicksand:wght@400;500;600;700&family=Caveat:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream: #FFF9F2;
+    --blush: #F7E3DE;
+    --blush-deep: #F0D2CB;
+    --rose: #C97C72;
+    --rose-deep: #B3564C;
+    --plum: #4A3B47;
+    --sage: #7E9C7B;
+    --sage-deep: #5F7C5C;
+    --gold: #CE9F4E;
+    --lavender: #B9A4CC;
+    --line: rgba(74,59,71,0.12);
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--cream);
+    color:var(--plum);
+    font-family:'Quicksand', sans-serif;
+    font-size:17px;
+    line-height:1.65;
+    overflow-x:hidden;
+  }
+  h1,h2,h3{
+    font-family:'Playfair Display', serif;
+    font-weight:600;
+    margin:0 0 0.4em;
+  }
+  em, .accent{
+    font-family:'Caveat', cursive;
+    font-weight:600;
+    font-style:normal;
+  }
+  section{
+    padding:5rem 1.5rem;
+    max-width:780px;
+    margin:0 auto;
+    position:relative;
+  }
+  .eyebrow{
+    text-transform:uppercase;
+    letter-spacing:0.14em;
+    font-size:0.7rem;
+    color:var(--rose-deep);
+    font-weight:700;
+    margin-bottom:0.8rem;
+    display:inline-block;
+  }
+
+  /* ---------- decorative florals ---------- */
+  .floral{ position:absolute; opacity:0.9; pointer-events:none; }
+  .floral svg{ display:block; width:100%; height:100%; }
+  .sprinkle{ position:absolute; pointer-events:none; }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    min-height:94vh;
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    text-align:center;
+    max-width:920px;
+  }
+  .hero-illustration{ width:min(300px,70vw); margin-bottom:1.4rem; }
+  .hero .eyebrow{ color:var(--sage-deep); }
+  .hero h1{
+    font-style:italic;
+    font-size:clamp(2.2rem,6.4vw,3.4rem);
+    color:var(--rose-deep);
+  }
+  .hero p.sub{
+    font-size:1.05rem;
+    color:#6b5f63;
+    max-width:480px;
+    margin:0.6rem auto 0;
+  }
+  .hero .tag{
+    margin-top:2.2rem;
+    font-family:'Caveat', cursive;
+    font-size:1.6rem;
+    color:var(--sage-deep);
+  }
+  .scroll-hint{
+    margin-top:2.6rem;
+    font-size:1.4rem;
+    color:var(--gold);
+    animation:bob 2.2s ease-in-out infinite;
+  }
+  @keyframes bob{ 0%,100%{transform:translateY(0);} 50%{transform:translateY(7px);} }
+
+  /* ---------- wave divider ---------- */
+  .wave{ display:block; width:100%; height:44px; }
+  .wave path{ fill:var(--blush); }
+
+  /* ---------- BOOK SHELF ---------- */
+  .shelf-wrap{ background:var(--blush); position:relative; }
+  .shelf-wrap h2{ color:var(--rose-deep); text-align:center; font-size:1.9rem; font-style:italic; }
+  .shelf-wrap .eyebrow{ display:block; text-align:center; }
+  .shelf-sub{ text-align:center; color:#6b5f63; max-width:520px; margin:0 auto 2.6rem; }
+  .books{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+    gap:1.3rem;
+  }
+  .book-card{
+    background:var(--cream);
+    border-radius:10px;
+    padding:1.6rem 1.5rem;
+    box-shadow:0 6px 18px rgba(74,59,71,0.08);
+    border:1px solid var(--line);
+    position:relative;
+    transform:rotate(var(--r,0deg));
+  }
+  .book-card:nth-child(1){ --r:-1deg; }
+  .book-card:nth-child(2){ --r:0.8deg; }
+  .book-card:nth-child(3){ --r:-0.5deg; }
+  .book-icon{ width:46px; height:46px; margin-bottom:0.8rem; }
+  .book-cover{
+    width:118px; height:168px;
+    margin:0 auto 1rem;
+    border-radius:4px;
+    box-shadow:0 8px 16px rgba(74,59,71,0.18), 0 1px 0 rgba(0,0,0,0.06) inset;
+    overflow:hidden;
+  }
+  .book-cover svg{ display:block; width:100%; height:100%; }
+  .cover-note{
+    text-align:center;
+    font-size:0.72rem;
+    color:#9c8f92;
+    margin:-0.6rem 0 0.9rem;
+    font-style:italic;
+  }
+  .book-card h3{ font-size:1.12rem; color:var(--plum); margin-bottom:0.1rem; }
+  .book-card .author{ font-family:'Caveat', cursive; color:var(--rose-deep); font-size:1.05rem; margin-bottom:0.7rem; display:block; }
+  .book-card ul{ margin:0 0 0.9rem; padding-left:1.1rem; color:#5c515a; font-size:0.92rem; }
+  .book-card ul li{ margin-bottom:0.4rem; }
+  .book-card .tie{
+    font-family:'Caveat', cursive;
+    font-size:1.08rem;
+    color:var(--sage-deep);
+    border-top:1px dashed var(--line);
+    padding-top:0.7rem;
+  }
+
+  /* ---------- MEMORY CARDS ---------- */
+  .journal h2{ color:var(--rose-deep); font-size:1.85rem; font-style:italic; }
+  .cards{ display:grid; gap:1rem; margin-top:1.8rem; }
+  .mcard{
+    background:var(--cream);
+    border:1px solid var(--line);
+    border-left:4px solid var(--sage);
+    border-radius:8px;
+    padding:1.3rem 1.5rem;
+    position:relative;
+  }
+  .mcard .stamp{ font-family:'Caveat', cursive; color:var(--gold); font-size:1.05rem; position:absolute; top:1rem; right:1.2rem; }
+  .mcard h3{ font-size:1.1rem; margin-bottom:0.3rem; }
+  .mcard p{ margin:0; color:#5c515a; font-size:0.96rem; }
+
+  /* ---------- JOKE BOX ---------- */
+  .joke-section{ background:var(--blush); }
+  .joke-box{
+    background:linear-gradient(160deg, var(--rose-deep), #8f4b44);
+    color:var(--cream);
+    border-radius:16px;
+    padding:2.6rem 1.8rem;
+    text-align:center;
+    position:relative;
+    overflow:hidden;
+  }
+  .joke-box::after{
+    content:"✿";
+    position:absolute; top:-10px; right:14px; font-size:5rem; opacity:0.12;
+  }
+  .joke-box .eyebrow{ color:#F3D3CC; }
+  #jokeText{
+    font-family:'Playfair Display', serif;
+    font-style:italic;
+    font-size:1.2rem;
+    min-height:3.6em;
+    display:flex; align-items:center; justify-content:center;
+    max-width:520px; margin:0.8rem auto 1.4rem;
+  }
+  button.btn{
+    font-family:'Quicksand', sans-serif;
+    font-weight:700;
+    font-size:0.9rem;
+    background:var(--gold);
+    color:#3d2d16;
+    border:none;
+    padding:0.85rem 1.7rem;
+    border-radius:30px;
+    cursor:pointer;
+    transition:transform 0.15s ease, background 0.2s ease;
+  }
+  button.btn:hover{ background:#e0b567; transform:translateY(-1px); }
+  button.btn:active{ transform:translateY(0) scale(0.98); }
+  button.btn:focus-visible{ outline:2px solid var(--cream); outline-offset:3px; }
+
+  /* ---------- MEMORY MATCH GAME ---------- */
+  .game-wrap{ text-align:center; }
+  .game-wrap h2{ color:var(--rose-deep); font-style:italic; }
+  .game-sub{ color:#6b5f63; max-width:480px; margin:0.4rem auto 1.8rem; }
+  .grid{
+    display:grid;
+    grid-template-columns:repeat(4, 1fr);
+    gap:0.7rem;
+    max-width:420px;
+    margin:0 auto;
+  }
+  .flip-card{
+    aspect-ratio:1/1;
+    perspective:700px;
+    cursor:pointer;
+  }
+  .flip-inner{
+    position:relative; width:100%; height:100%;
+    transition:transform 0.5s cubic-bezier(.4,.2,.2,1);
+    transform-style:preserve-3d;
+  }
+  .flip-card.flipped .flip-inner{ transform:rotateY(180deg); }
+  .flip-front, .flip-back{
+    position:absolute; inset:0;
+    display:flex; align-items:center; justify-content:center;
+    border-radius:10px;
+    backface-visibility:hidden;
+    font-size:1.6rem;
+  }
+  .flip-front{
+    background:var(--blush-deep);
+    border:1.5px solid var(--rose);
+    color:var(--rose-deep);
+  }
+  .flip-front::before{ content:"❀"; font-size:1.3rem; opacity:0.6; }
+  .flip-back{
+    background:var(--sage);
+    color:var(--cream);
+    transform:rotateY(180deg);
+  }
+  .flip-card.matched .flip-back{ background:var(--gold); }
+  .game-status{ margin-top:1.4rem; font-family:'Caveat', cursive; font-size:1.2rem; color:var(--sage-deep); min-height:1.6em; }
+  .game-reveal{
+    max-width:460px; margin:1.2rem auto 0;
+    font-family:'Playfair Display', serif;
+    font-style:italic;
+    font-size:1.1rem;
+    color:var(--rose-deep);
+    opacity:0; transform:translateY(6px);
+    transition:opacity 0.5s ease, transform 0.5s ease;
+  }
+  .game-reveal.show{ opacity:1; transform:translateY(0); }
+
+  .petal{
+    position:fixed; top:-20px; pointer-events:none; z-index:50;
+    animation:fall linear forwards;
+  }
+  @keyframes fall{ to{ transform:translateY(105vh) rotate(320deg); opacity:0.15; } }
+
+  /* ---------- KOLAM PUZZLE ---------- */
+  .kolam-wrap{ text-align:center; background:var(--blush); }
+  .kolam-wrap h2{ color:var(--rose-deep); font-style:italic; }
+  .puzzle-kolam{
+    position:relative;
+    width:min(320px, 82vw);
+    height:min(320px, 82vw);
+    margin:2rem auto 1rem;
+  }
+  .puzzle-kolam svg.lines{ position:absolute; inset:0; width:100%; height:100%; overflow:visible; }
+  .puzzle-kolam svg.lines path{
+    fill:none;
+    stroke:var(--rose-deep);
+    stroke-width:2.5;
+    stroke-linecap:round;
+    stroke-linejoin:round;
+    filter:drop-shadow(0 0 6px rgba(179,86,76,0.25));
+  }
+  .dot{
+    position:absolute;
+    width:34px; height:34px;
+    margin:-17px 0 0 -17px;
+    border-radius:50%;
+    background:var(--cream);
+    border:2px solid var(--gold);
+    color:var(--plum);
+    font-family:'Playfair Display', serif;
+    font-weight:600;
+    font-size:0.95rem;
+    display:flex; align-items:center; justify-content:center;
+    cursor:pointer;
+    transition: background 0.25s ease, transform 0.2s ease, border-color 0.25s ease, color 0.25s ease;
+    user-select:none;
+  }
+  .dot:hover{ transform:scale(1.08); }
+  .dot.done{
+    background:var(--rose-deep);
+    border-color:var(--rose-deep);
+    color:var(--cream);
+  }
+  .dot.shake{ animation:shake 0.35s ease; }
+  @keyframes shake{
+    0%,100%{ transform:translateX(0); }
+    25%{ transform:translateX(-4px); }
+    75%{ transform:translateX(4px); }
+  }
+  .puzzle-hint{ font-size:0.9rem; color:#6b5f63; max-width:480px; margin:0.4rem auto 0; }
+  .puzzle-reveal{
+    max-width:460px; margin:1.4rem auto 0;
+    font-family:'Playfair Display', serif;
+    font-style:italic;
+    font-size:1.1rem;
+    color:var(--rose-deep);
+    opacity:0; transform:translateY(6px);
+    transition:opacity 0.5s ease, transform 0.5s ease;
+  }
+  .puzzle-reveal.show{ opacity:1; transform:translateY(0); }
+
+  /* ---------- CLOSING ---------- */
+  .closing{ text-align:center; padding-bottom:6rem; }
+  .closing h2{ color:var(--rose-deep); font-size:1.95rem; font-style:italic; }
+  .closing p{ color:#5c515a; max-width:480px; margin:0.8rem auto; }
+  .signoff{ margin-top:1.6rem; font-family:'Caveat', cursive; font-size:1.75rem; color:var(--sage-deep); }
+
+  footer{ text-align:center; padding:2rem 1rem 3rem; font-size:0.78rem; color:#b3a6ab; }
+
+  @media (prefers-reduced-motion: reduce){
+    *{ animation-duration:0.01ms !important; animation-iteration-count:1 !important; transition-duration:0.01ms !important; }
+  }
+  @media (max-width:480px){
+    .grid{ grid-template-columns:repeat(3,1fr); }
+  }
+</style>
+</head>
+<body>
+
+<section class="hero">
+  <div class="floral" style="top:6%; left:2%; width:110px; height:110px; transform:rotate(-12deg);">
+    <svg viewBox="0 0 100 100"><path d="M10 90 Q20 50 45 30" stroke="#7E9C7B" stroke-width="2.5" fill="none"/><circle cx="45" cy="30" r="7" fill="#C97C72"/><circle cx="34" cy="24" r="5" fill="#F0D2CB"/><circle cx="53" cy="21" r="5" fill="#F0D2CB"/><circle cx="38" cy="38" r="5" fill="#F0D2CB"/><circle cx="55" cy="36" r="5" fill="#F0D2CB"/><path d="M20 70 Q26 62 34 60" stroke="#7E9C7B" stroke-width="2" fill="none"/><ellipse cx="35" cy="58" rx="6" ry="3" fill="#7E9C7B" transform="rotate(-30 35 58)"/></svg>
+  </div>
+  <div class="floral" style="top:10%; right:3%; width:90px; height:90px; transform:rotate(15deg);">
+    <svg viewBox="0 0 100 100"><path d="M20 15 Q40 20 45 40 Q48 55 60 60" stroke="#B9A4CC" stroke-width="2.5" fill="none"/><circle cx="45" cy="40" r="6" fill="#CE9F4E"/><circle cx="60" cy="60" r="6" fill="#C97C72"/></svg>
+  </div>
+  <div class="hero-illustration">
+    <svg viewBox="0 0 300 220" xmlns="http://www.w3.org/2000/svg">
+      <path d="M20 190 Q90 60 150 130 Q210 60 280 190" stroke="#7E9C7B" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <circle cx="150" cy="130" r="9" fill="#CE9F4E"/>
+      <g id="flowers"></g>
+      <g transform="translate(205,60)">
+        <ellipse cx="0" cy="8" rx="13" ry="9" fill="#4A3B47"/>
+        <path d="M -10 4 Q -18 -4 -10 -10 Q -2 -6 -3 2 Z" fill="#4A3B47"/>
+        <circle cx="8" cy="4" r="1.6" fill="#FFF9F2"/>
+      </g>
+    </svg>
+  </div>
+  <span class="eyebrow">handmade, slightly overdesigned, entirely for you</span>
+  <h1>a little something for Shree</h1>
+  <p class="sub">Not a big deal. Just a small, over-decorated corner of the internet, built because your last couple of days deserved something gentler.</p>
+  <p class="tag">scroll on &mdash; there's a shelf, some bad jokes, and two games waiting</p>
+  <div class="scroll-hint">↓</div>
+</section>
+
+<svg class="wave" viewBox="0 0 1200 44" preserveAspectRatio="none"><path d="M0,20 C150,50 300,0 450,20 C600,40 750,0 900,20 C1050,40 1150,10 1200,20 L1200,44 L0,44 Z"></path></svg>
+
+<div class="shelf-wrap">
+<section class="journal">
+  <span class="eyebrow">our shared shelf</span>
+  <h2>Three books, borrowed and returned between us</h2>
+  <p class="shelf-sub">Not the blurbs &mdash; actual moments from inside each one. And since I can't print the real covers here, these are hand-drawn stand-ins.</p>
+  <div class="books">
+    <div class="book-card">
+      <div class="book-cover">
+        <svg viewBox="0 0 200 300" xmlns="http://www.w3.org/2000/svg">
+          <defs><linearGradient id="gAlch" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#E8B36A"/><stop offset="100%" stop-color="#C97C72"/></linearGradient></defs>
+          <rect width="200" height="300" fill="url(#gAlch)"/>
+          <circle cx="100" cy="80" r="34" fill="#FFF3D6" opacity="0.9"/>
+          <path d="M0 190 Q50 160 100 185 Q150 210 200 180 L200 300 L0 300 Z" fill="#4A3B47" opacity="0.55"/>
+          <path d="M60 230 L80 200 L100 230 Z" fill="#FFF9F2" opacity="0.85"/>
+          <path d="M95 235 L120 195 L145 235 Z" fill="#FFF9F2" opacity="0.7"/>
+          <text x="100" y="270" text-anchor="middle" font-family="Playfair Display, serif" font-style="italic" font-weight="600" font-size="17" fill="#FFF9F2">The Alchemist</text>
+          <text x="100" y="288" text-anchor="middle" font-family="Quicksand, sans-serif" font-size="10" letter-spacing="1" fill="#FFF3D6">PAULO COELHO</text>
+        </svg>
+      </div>
+      <div class="cover-note">illustrated stand-in, not the real cover</div>
+      <h3>The Alchemist</h3>
+      <span class="author">Paulo Coelho</span>
+      <p style="font-size:0.92rem; color:#5c515a; margin:0 0 0.9rem;"><strong style="color:var(--rose-deep);">The moment:</strong> cornered in a desert camp during a war, Santiago is told to turn himself into the wind by morning or be killed. He spends the whole day talking his way through it &mdash; first to the sun, who admits it doesn't know how, then to the wind itself, until it finally agrees to help, then to the hand that wrote the entire world into being. By dawn he's gone, and reappears past the enemy camp as if he was never there.</p>
+      <span class="tie">still waiting on my omens, personally</span>
+    </div>
+    <div class="book-card">
+      <div class="book-cover">
+        <svg viewBox="0 0 200 300" xmlns="http://www.w3.org/2000/svg">
+          <defs><linearGradient id="gCoin" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#4A3B47"/><stop offset="100%" stop-color="#8f4b44"/></linearGradient></defs>
+          <rect width="200" height="300" fill="url(#gCoin)"/>
+          <circle cx="82" cy="120" r="38" fill="none" stroke="#CE9F4E" stroke-width="3"/>
+          <circle cx="118" cy="120" r="38" fill="none" stroke="#C97C72" stroke-width="3"/>
+          <path d="M60 235 Q70 210 60 195" stroke="#FFF3D6" stroke-width="2" fill="none"/>
+          <ellipse cx="60" cy="192" rx="9" ry="6" fill="#FFF3D6"/>
+          <path d="M140 235 Q130 210 140 195" stroke="#FFF3D6" stroke-width="2" fill="none"/>
+          <ellipse cx="140" cy="192" rx="9" ry="6" fill="#FFF3D6"/>
+          <text x="100" y="260" text-anchor="middle" font-family="Playfair Display, serif" font-style="italic" font-weight="600" font-size="15" fill="#FFF9F2">Call It</text>
+          <text x="100" y="278" text-anchor="middle" font-family="Playfair Display, serif" font-style="italic" font-weight="600" font-size="15" fill="#FFF9F2">Coincidence</text>
+          <text x="100" y="292" text-anchor="middle" font-family="Quicksand, sans-serif" font-size="9" letter-spacing="1" fill="#F0D2CB">NONA UPPAL</text>
+        </svg>
+      </div>
+      <div class="cover-note">illustrated stand-in, not the real cover</div>
+      <h3>Call It Coincidence</h3>
+      <span class="author">Nona Uppal</span>
+      <p style="font-size:0.92rem; color:#5c515a; margin:0 0 0.9rem;"><strong style="color:var(--rose-deep);">The moment:</strong> it's a Diwali night, and by every account it's the best evening of Naina's life right up until it becomes the worst one. Here's the funny part &mdash; the book, and literally every review of it, refuses to say what actually happens. Just that whatever it was broke something badly enough that she and Vatsal don't speak again for three years. It's a genuinely well-kept secret.</p>
+      <span class="tie">coincidence is a generous word for some things</span>
+    </div>
+    <div class="book-card">
+      <div class="book-cover">
+        <svg viewBox="0 0 200 300" xmlns="http://www.w3.org/2000/svg">
+          <defs><linearGradient id="gStr" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#7E9C7B"/><stop offset="100%" stop-color="#4A3B47"/></linearGradient></defs>
+          <rect width="200" height="300" fill="url(#gStr)"/>
+          <rect x="45" y="90" width="110" height="80" rx="6" fill="#FFF9F2" opacity="0.92"/>
+          <circle cx="100" cy="122" r="20" fill="#B9A4CC"/>
+          <path d="M78 152 Q100 138 122 152 L122 160 L78 160 Z" fill="#B9A4CC"/>
+          <circle cx="100" cy="86" r="4" fill="#FFF3D6"/>
+          <text x="100" y="215" text-anchor="middle" font-family="Playfair Display, serif" font-style="italic" font-weight="600" font-size="13" fill="#FFF9F2">Can We Be</text>
+          <text x="100" y="232" text-anchor="middle" font-family="Playfair Display, serif" font-style="italic" font-weight="600" font-size="13" fill="#FFF9F2">Strangers Again?</text>
+          <text x="100" y="248" text-anchor="middle" font-family="Quicksand, sans-serif" font-size="9" letter-spacing="1" fill="#E8DDE0">SHRIJEET SHANDILYA</text>
+        </svg>
+      </div>
+      <div class="cover-note">illustrated stand-in, not the real cover</div>
+      <h3>Can We Be Strangers Again?</h3>
+      <span class="author">Shrijeet Shandilya</span>
+      <p style="font-size:0.92rem; color:#5c515a; margin:0 0 0.9rem;"><strong style="color:var(--rose-deep);">The moment:</strong> it starts almost by accident, in Dev's very first online class during the pandemic, where he gets stuck as the reluctant group leader collecting everyone's photos for a class collage. One of them is a girl in a purple saree, Avantika &mdash; and that's the exact moment he starts falling for her, before they've properly spoken. The same task is what quietly puts Tanishka in his life too, in the background, the way people you're not paying attention to yet sometimes are.</p>
+      <span class="tie">answer: no. we tried. it doesn't work like that.</span>
+    </div>
+  </div>
+</section>
+</div>
+
+<svg class="wave" viewBox="0 0 1200 44" preserveAspectRatio="none" style="transform:rotate(180deg);"><path d="M0,20 C150,50 300,0 450,20 C600,40 750,0 900,20 C1050,40 1150,10 1200,20 L1200,44 L0,44 Z" fill="#FFF9F2"></path></svg>
+
+<section class="journal">
+  <span class="eyebrow">exhibit a, b, c</span>
+  <h2>Some things that happened between us</h2>
+  <div class="cards">
+    <div class="mcard">
+      <span class="stamp">case #1</span>
+      <h3>The Algorithm Incident</h3>
+      <p>You showed me one aesthetic reel and now my Instagram thinks I'm secretly a journaling, kolam-drawing art student. It has never once shown me football again. I blame you entirely, and I'm not asking for a fix.</p>
+    </div>
+    <div class="mcard">
+      <span class="stamp">case #2</span>
+      <h3>Manifestation, Attempt #47</h3>
+      <p>You said manifestation "isn't working." I said we needed a better strategy. You said you're "still trying." I'd like it noted for the record that I have also, technically, not stopped trying either.</p>
+    </div>
+    <div class="mcard">
+      <span class="stamp">case #3</span>
+      <h3>"They become memories, but never strangers"</h3>
+      <p>You read that line and said "yeah ❤️" and I decided not to make it weird by replying with an essay about it. Making it slightly weird right now, four sentences at a time, instead.</p>
+    </div>
+  </div>
+</section>
+
+<div class="joke-section">
+<section>
+  <div class="joke-box">
+    <span class="eyebrow">emergency supply</span>
+    <h2 style="color:var(--cream)">In case today needs one</h2>
+    <div id="jokeText">Tap the button. Lower your expectations first, this is important.</div>
+    <button class="btn" id="jokeBtn">Give me a bad joke →</button>
+  </div>
+</section>
+</div>
+
+<section class="game-wrap">
+  <span class="eyebrow">actually interactive, I promise</span>
+  <h2>A little memory game, literally</h2>
+  <p class="game-sub">Six pairs, hidden under pressed flowers. Match them all and something shows up at the end.</p>
+  <div class="grid" id="memGrid"></div>
+  <div class="game-status" id="gameStatus">0 of 6 pairs found</div>
+  <div class="game-reveal" id="gameReveal"></div>
+</section>
+
+<div class="kolam-wrap">
+<section>
+  <span class="eyebrow">round two, the other game</span>
+  <h2>And the kolam, back by request</h2>
+  <p class="puzzle-hint">Click the dots 1 through 8, in order. It draws itself into a proper kolam once you're done.</p>
+  <div class="puzzle-kolam" id="puzzleKolam">
+    <svg class="lines" viewBox="0 0 320 320"><path id="puzzlePath" d=""/></svg>
+  </div>
+  <div class="puzzle-reveal" id="puzzleReveal"></div>
+</section>
+</div>
+
+<section class="closing">
+  <div class="floral" style="top:-10px; left:50%; width:70px; height:70px; transform:translateX(-50%) rotate(0deg);">
+    <svg viewBox="0 0 100 100"><circle cx="50" cy="35" r="7" fill="#CE9F4E"/><circle cx="38" cy="30" r="5" fill="#F0D2CB"/><circle cx="60" cy="30" r="5" fill="#F0D2CB"/><circle cx="42" cy="44" r="5" fill="#F0D2CB"/><circle cx="58" cy="44" r="5" fill="#F0D2CB"/><path d="M50 42 L50 80" stroke="#7E9C7B" stroke-width="2"/></svg>
+  </div>
+  <span class="eyebrow">the actual point of all this</span>
+  <h2>That's it, really.</h2>
+  <p>I heard the last couple of days were heavy. I don't have a fix for that, and I wasn't going to pretend a website could be one. This was just meant to be a few minutes where something small made you smile instead.</p>
+  <p>If it worked, even a little &mdash; good. That was the whole plan.</p>
+  <p class="signoff">talk soon &mdash; the shelf's got room for a fourth book whenever you pick one</p>
+</section>
+
+<footer>made by hand, not by a template. mostly for you.</footer>
+
+<script>
+// hero small flowers scattered along the vine
+(function(){
+  const g = document.getElementById('flowers');
+  const spots = [[70,150],[110,95],[195,90],[240,150]];
+  const colors = ['#C97C72','#CE9F4E','#B9A4CC','#7E9C7B'];
+  spots.forEach(([x,y],i)=>{
+    const c = document.createElementNS('http://www.w3.org/2000/svg','circle');
+    c.setAttribute('cx',x); c.setAttribute('cy',y); c.setAttribute('r',5);
+    c.setAttribute('fill',colors[i%colors.length]);
+    g.appendChild(c);
+  });
+})();
+
+// joke machine
+const jokes = [
+  "I asked my Instagram algorithm for motivation. It gave me kolam reels instead. I'm not complaining.",
+  "Manifestation update, day 47: still nothing. Considering switching strategies to just directly asking you to have a good day. Trying that now: have a good day.",
+  "\"Ithanaal entha payanum illai,\" she said. Meanwhile this entire website exists because of that one sentence. So. About that payan.",
+  "The Alchemist says the universe conspires to help you get what you want. I conspired for two hours to get a laugh out of you. Same energy, smaller budget.",
+  "Two dots meet on a page. One says 'this feels like a coincidence.' The other says 'call it whatever helps you sleep at night.'",
+  "I have the artistic ability of a caffeinated toddler. You have actual talent. This joke is really just me processing that.",
+  "Every book on our shelf is secretly about the same thing: two people who should probably just talk to each other more. Noted. Working on it.",
+];
+let jokeIdx = -1;
+const jokeText = document.getElementById('jokeText');
+document.getElementById('jokeBtn').addEventListener('click', ()=>{
+  let next = Math.floor(Math.random()*jokes.length);
+  if(jokes.length>1){ while(next===jokeIdx){ next = Math.floor(Math.random()*jokes.length); } }
+  jokeIdx = next;
+  jokeText.style.opacity = 0;
+  setTimeout(()=>{
+    jokeText.textContent = jokes[jokeIdx];
+    jokeText.style.transition = 'opacity 0.35s ease';
+    jokeText.style.opacity = 1;
+  }, 180);
+});
+
+// memory match game
+(function(){
+  const symbols = ['📖','🌸','🕊️','✨','🌙','🎨'];
+  let deck = [...symbols, ...symbols];
+  deck.sort(()=>Math.random()-0.5);
+
+  const grid = document.getElementById('memGrid');
+  const status = document.getElementById('gameStatus');
+  const reveal = document.getElementById('gameReveal');
+
+  let flipped = [];
+  let matchedCount = 0;
+  let lock = false;
+
+  deck.forEach((sym, i)=>{
+    const card = document.createElement('div');
+    card.className = 'flip-card';
+    card.dataset.sym = sym;
+    card.innerHTML = `
+      <div class="flip-inner">
+        <div class="flip-front"></div>
+        <div class="flip-back">${sym}</div>
+      </div>`;
+    card.addEventListener('click', ()=> handleFlip(card));
+    grid.appendChild(card);
+  });
+
+  function handleFlip(card){
+    if(lock || card.classList.contains('flipped') || card.classList.contains('matched')) return;
+    card.classList.add('flipped');
+    flipped.push(card);
+    if(flipped.length === 2){
+      lock = true;
+      const [a,b] = flipped;
+      if(a.dataset.sym === b.dataset.sym){
+        setTimeout(()=>{
+          a.classList.add('matched'); b.classList.add('matched');
+          matchedCount++;
+          status.textContent = matchedCount + ' of 6 pairs found';
+          flipped = []; lock = false;
+          if(matchedCount === symbols.length){
+            finishGame();
+          }
+        }, 400);
+      } else {
+        setTimeout(()=>{
+          a.classList.remove('flipped'); b.classList.remove('flipped');
+          flipped = []; lock = false;
+        }, 800);
+      }
+    }
+  }
+
+  function finishGame(){
+    status.textContent = "all six found — of course you got them";
+    reveal.textContent = "Consider this the digital equivalent of a pressed flower in a book: small, a little silly, but kept on purpose. Hope today got even slightly lighter.";
+    setTimeout(()=> reveal.classList.add('show'), 200);
+    pulsePetals();
+  }
+
+  function pulsePetals(){
+    const emojis = ['🌸','🌼','🍃','✨'];
+    for(let i=0;i<20;i++){
+      const p = document.createElement('div');
+      p.className='petal';
+      p.textContent = emojis[Math.floor(Math.random()*emojis.length)];
+      p.style.left = Math.random()*100 + 'vw';
+      p.style.animationDuration = (2.5 + Math.random()*2) + 's';
+      p.style.fontSize = (0.9 + Math.random()*0.9) + 'rem';
+      document.body.appendChild(p);
+      setTimeout(()=>p.remove(), 5000);
+    }
+  }
+})();
+
+// ---------- CONNECT-THE-DOTS KOLAM PUZZLE ----------
+(function(){
+  const wrap = document.getElementById('puzzleKolam');
+  const size = 320;
+  const cx = size/2, cy = size/2, r = 120;
+  const nPoints = 8;
+  const positions = [];
+  for(let i=0;i<nPoints;i++){
+    const a = (Math.PI*2/nPoints)*i - Math.PI/2;
+    positions.push({x: cx + r*Math.cos(a), y: cy + r*Math.sin(a)});
+  }
+  const traversal = [0,3,6,1,4,7,2,5];
+  const label = new Array(nPoints);
+  traversal.forEach((pointIdx, orderIdx)=>{ label[pointIdx] = orderIdx+1; });
+
+  const dots = [];
+  positions.forEach((p, i)=>{
+    const el = document.createElement('div');
+    el.className = 'dot';
+    el.style.left = (p.x/size*100) + '%';
+    el.style.top = (p.y/size*100) + '%';
+    el.textContent = label[i];
+    el.dataset.label = label[i];
+    wrap.appendChild(el);
+    dots.push({el, pos:p, label: label[i]});
+  });
+
+  const path = document.getElementById('puzzlePath');
+  let d = "";
+  let expected = 1;
+  let firstPos = null;
+
+  function pulsePetalsKolam(){
+    const emojis = ['🌸','🌼','🪔','✨'];
+    for(let i=0;i<18;i++){
+      const p = document.createElement('div');
+      p.className='petal';
+      p.textContent = emojis[Math.floor(Math.random()*emojis.length)];
+      p.style.left = Math.random()*100 + 'vw';
+      p.style.animationDuration = (2.5 + Math.random()*2) + 's';
+      p.style.fontSize = (0.9 + Math.random()*0.8) + 'rem';
+      document.body.appendChild(p);
+      setTimeout(()=>p.remove(), 5000);
+    }
+  }
+
+  dots.forEach(dot=>{
+    dot.el.addEventListener('click', ()=>{
+      if(dot.el.classList.contains('done')) return;
+      if(dot.label === expected){
+        dot.el.classList.add('done');
+        if(expected===1){
+          d = `M ${dot.pos.x} ${dot.pos.y} `;
+          firstPos = dot.pos;
+        } else {
+          d += `L ${dot.pos.x} ${dot.pos.y} `;
+        }
+        path.setAttribute('d', d);
+        expected++;
+        if(expected > nPoints){
+          d += `L ${firstPos.x} ${firstPos.y} `;
+          path.setAttribute('d', d);
+          const reveal = document.getElementById('puzzleReveal');
+          reveal.textContent = "There. A kolam, finished, just for you \u2014 they say a good one drawn at the door brings a better day in. Consider this one drawn.";
+          setTimeout(()=> reveal.classList.add('show'), 300);
+          pulsePetalsKolam();
+        }
+      } else {
+        dot.el.classList.add('shake');
+        setTimeout(()=> dot.el.classList.remove('shake'), 350);
+      }
+    });
+  });
+})();
+</script>
+
+</body>
+</html>
